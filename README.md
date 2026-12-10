@@ -20,6 +20,12 @@ Tout tient dans `index.html`. Les données sont stockées dans le navigateur (In
 - **Cloche** : compte les rappels arrivés et liste toutes les échéances de tous les onglets (rappels, en retard, aujourd'hui, demain, 7 jours, plus tard). « Vu » arrête un rappel ; un clic sur un élément ouvre la tâche.
 - **Bulles des onglets** : rouge = urgentes, orange = importantes, gris = normales (tâches en cours).
 - **Options** (roue dentée) : notifications Windows (activables / désactivables), thème, astuces en fond d'écran, Sauvegarder / Restaurer (fichier `.json`).
+- **Zoom** : loupe dans l'en-tête = mode zoom (150 %) en un clic ; `−` / `+`, `Ctrl +` / `Ctrl −` / `Ctrl 0` ou Ctrl + molette (70 à 200 %).
+- **Mode sidebar** : bouton à côté du zoom. Suidepro se range sur un bord de l'écran (gauche ou droite, bouton ⇄) et affiche une liste à la fois (flèches ‹ › ou ← →). L'affichage passe aussi tout seul en une colonne quand la fenêtre est étroite. Version installée : la fenêtre se redimensionne ; dans un onglet : une petite fenêtre s'ouvre (autoriser les pop-up si besoin).
+- **Notes** : icône note au survol d'une tâche (Maj+Entrée pour aller à la ligne).
+- **Rappel précis** : dans la fenêtre date, « Date et heure précises… » (possible même sans date d'échéance).
+- **Imprimer** : icône imprimante d'une liste, ou `Ctrl+P` pour tout l'onglet.
+- **Mots rapides** : à activer par onglet dans Options. Glisser un mot dans une liste crée une tâche qui commence par ce mot ; sur une tâche ou un titre, il s'ajoute au texte ; un clic l'insère dans le champ en cours.
 - Les notifications Windows ne fonctionnent que sur la version en ligne / installée (pas en ouvrant le fichier en local).
 
 ## Utilisation locale

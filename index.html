@@ -144,7 +144,7 @@ main{flex:1;display:flex;gap:16px;padding:18px;overflow-x:auto;overflow-y:hidden
 .linkbtn:hover{background:rgba(239,68,68,.14);color:var(--urg)}
 .donelist{display:flex;flex-direction:column;gap:4px;margin-top:4px}
 
-.addcol{flex:0 0 240px;height:110px;border:2px dashed var(--line2);border-radius:var(--radius);background:transparent;color:var(--muted);font-weight:600;cursor:pointer;font-size:15px}
+.addcol{flex:0 0 240px;height:110px;border:2px dashed var(--line2);border-radius:var(--radius);background:var(--bg);color:var(--muted);font-weight:600;cursor:pointer;font-size:15px}
 .addcol:hover{border-color:var(--accent);color:var(--accent);background:rgba(37,99,235,.05)}
 .empty{margin:12vh 0 0 6vw;color:var(--muted);max-width:420px}
 .empty h2{color:var(--text);font-size:20px;margin:0 0 8px}
@@ -230,6 +230,91 @@ main{flex:1;display:flex;gap:16px;padding:18px;overflow-x:auto;overflow-y:hidden
 .modal .grow span.d{color:var(--muted);font-size:13px}
 .modal .close{float:right}
 .legend{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px}
+
+/* ================= v01.10 ================= */
+main{justify-content:safe center}
+#board{zoom:var(--zoom,1)}
+/* zoom */
+.zoomctl{display:flex;align-items:center;background:rgba(255,255,255,.1);border-radius:8px;overflow:hidden}
+.zoomctl button{border:0;background:none;color:#E5E7EB;cursor:pointer;padding:8px 9px;display:grid;place-items:center}
+.zoomctl button:hover{background:rgba(255,255,255,.15)}
+.zoomctl button svg{width:17px;height:17px}
+.zoomctl #zoomVal{font-size:12px;font-weight:600;color:#E5E7EB;min-width:44px;text-align:center;cursor:pointer;padding:8px 2px}
+.zoomctl #btnZoomMode.on{background:var(--accent);color:#fff}
+.hbtn.sbonly{display:none}
+@media (max-width:1500px){.brand small{display:none}}
+@media (max-width:1380px){#btnGuide .lbl{display:none}#saveState{min-width:0}#saveState:not(.ok):not(.err){display:none}}
+/* notes */
+.note{font-size:12.5px;line-height:1.4;color:var(--muted);white-space:pre-wrap;word-break:break-word;border-left:2px solid var(--line2);padding:1px 0 1px 7px;cursor:text;outline:none;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.note:hover{color:var(--text)}
+.note[contenteditable="true"],.note[contenteditable="plaintext-only"]{display:block;-webkit-line-clamp:unset;background:var(--panel);box-shadow:0 0 0 2px var(--c);border-radius:4px;color:var(--text)}
+.note:empty::before{content:'Note…';color:var(--faint)}
+.task.done .note{cursor:default;color:var(--faint)}
+/* mots rapides */
+#words{display:none;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 18px 0;position:relative;z-index:2;flex:none;zoom:var(--zoom,1)}
+#words.on{display:flex}
+#words .wl{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-right:4px;display:flex;align-items:center;gap:5px}
+.word{display:inline-flex;align-items:center;gap:4px;background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:4px 6px 4px 11px;font-weight:600;font-size:13px;cursor:grab;color:var(--text);user-select:none}
+.word:hover{border-color:var(--accent)}
+.word .wx{border:0;background:none;color:var(--faint);cursor:pointer;padding:0 2px;font-size:14px;line-height:1;opacity:0}
+.word:hover .wx{opacity:1}
+.word .wx:hover{color:var(--urg)}
+.wadd{border:1px dashed var(--line2);background:none;color:var(--muted);border-radius:14px;padding:4px 11px;font-weight:600;font-size:13px;cursor:pointer}
+.wadd:hover{border-color:var(--accent);color:var(--accent)}
+.winput{border:1px solid var(--accent);background:var(--panel);color:var(--text);border-radius:14px;padding:4px 11px;font:inherit;font-size:13px;width:150px;outline:none}
+.whint{font-size:12px;color:var(--faint)}
+.task.wordtarget{box-shadow:0 0 0 2px var(--c)}
+/* actions de tâche : superposées au survol */
+.task{position:relative}
+.acts{position:absolute;top:5px;right:5px;display:none;gap:1px;background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:1px;box-shadow:var(--shadow)}
+.task:hover .acts{display:flex}
+.task .acts .ibtn{opacity:1}
+body.sb .acts{position:static;display:flex;background:none;border:0;box-shadow:none;padding:0}
+body.sb .task .acts .ibtn{opacity:.55}
+body.sb #zoomIn,body.sb #zoomOut{display:none}
+body.sb .brand span{display:none}
+/* impression */
+#printHead{display:none}
+/* ---------- mode sidebar (fenêtre étroite) ---------- */
+body.sb header{flex-wrap:wrap;gap:6px;padding:8px 10px}
+body.sb .brand{margin-right:0;font-size:14px}
+body.sb .brand small,body.sb #saveState,body.sb #btnGuide,body.sb #btnTheme,body.sb #btnSide,body.sb #zoomVal{display:none}
+body.sb .hbtn.sbonly{display:flex}
+body.sb #addList{padding:8px 11px;font-size:0}
+body.sb #addList::before{content:'+';font-size:16px}
+body.sb #tabs{order:10;width:100%}
+body.sb .tab{flex:1;justify-content:center;padding:6px 4px;gap:5px;font-size:13px}
+body.sb .bub{min-width:17px;height:17px;padding:0 4px;font-size:10.5px}
+body.sb main{flex-direction:column;align-items:stretch;justify-content:flex-start;padding:10px;gap:8px}
+body.sb .col{flex:0 1 auto;width:auto;min-height:0}
+body.sb .task .ibtn{opacity:.55}
+body.sb #bgGuide,body.sb footer{display:none}
+body.sb #words{padding:8px 10px 0}
+body.sb .empty{margin:30px 10px}
+.sbnav{display:flex;align-items:center;gap:6px;flex:none}
+.sbnav .arr{width:38px;height:38px;border-radius:10px;border:1px solid var(--line2);background:var(--panel);color:var(--text);font-size:20px;cursor:pointer;flex:none;display:grid;place-items:center}
+.sbnav .arr:hover{border-color:var(--accent);color:var(--accent)}
+.sbnav .arr.hot{background:var(--accent);color:#fff}
+.sbnav .mid{flex:1;min-width:0;text-align:center}
+.sbnav .nm{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbdots{display:flex;justify-content:center;gap:5px;margin-top:5px;flex-wrap:wrap}
+.sbdots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:var(--line2);cursor:pointer}
+.sbdots button.on{background:var(--c);transform:scale(1.25)}
+@media print{
+  :root,:root[data-theme]{--bg:#fff;--panel:#fff;--text:#111;--muted:#444;--faint:#777;--line:#bbb;--line2:#999;--task:#fff;--done:#fff;--hover:#eee;--p1bg:#fff;--p2bg:#fff;color-scheme:light}
+  html,body{height:auto;overflow:visible;background:#fff;display:block}
+  header,footer,#bgGuide,#toast,#drawer,.modal,#datepop,.pop,#words,.add,.stats,.ibtn,.prio,.grip,.addcol,.sbnav,.done-head .linkbtn,.hint,.empty{display:none!important}
+  #printHead{display:block;font:600 15px system-ui,sans-serif;margin:0 0 12px;color:#111}
+  #printHead small{font-weight:400;color:#555;margin-left:8px}
+  main,#board{display:block!important;overflow:visible!important;padding:0!important;zoom:1!important}
+  .col{display:block;width:auto!important;max-height:none!important;box-shadow:none;border:1px solid #999;border-top:6px solid var(--c);margin:0 0 16px;break-inside:avoid;overflow:visible}
+  .body{overflow:visible!important}
+  .task{background:#fff!important;break-inside:avoid;cursor:default}
+  .note{display:block;-webkit-line-clamp:unset}
+  .chip{background:#fff!important;color:#333!important;border:1px solid #999}
+  body.print-one .col:not(.printing){display:none!important}
+}
 </style>
 </head>
 <body>
@@ -243,12 +328,21 @@ main{flex:1;display:flex;gap:16px;padding:18px;overflow-x:auto;overflow-y:hidden
   <div class="spacer"></div>
   <span id="saveState"></span>
   <button id="btnBell" class="hbtn icon" title="Échéances et rappels"></button>
+  <div class="zoomctl" title="Zoom (Ctrl + / Ctrl − / Ctrl 0, ou Ctrl + molette)">
+    <button id="btnZoomMode" title="Mode zoom : agrandir d'un clic (150 %)"></button>
+    <button id="zoomOut" title="Réduire (Ctrl −)">−</button><span id="zoomVal" title="Revenir à 100 % (Ctrl 0)">100 %</span><button id="zoomIn" title="Agrandir (Ctrl +)">+</button>
+  </div>
+  <button id="btnSide" class="hbtn icon" title="Mode sidebar : ranger Suidepro sur le bord de l'écran"></button>
+  <button id="btnSwap" class="hbtn icon sbonly" title="Changer de bord (gauche / droite)"></button>
+  <button id="btnFull" class="hbtn icon sbonly" title="Quitter le mode sidebar"></button>
   <button id="btnGuide" class="hbtn" title="Guide des fonctions et raccourcis (F1 ou ?)">
-    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M7.7 7.6a2.4 2.4 0 1 1 3.3 2.2c-.6.3-1 .8-1 1.5v.4"/><circle cx="10" cy="14.6" r=".4" fill="currentColor"/></svg>Guide</button>
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M7.7 7.6a2.4 2.4 0 1 1 3.3 2.2c-.6.3-1 .8-1 1.5v.4"/><circle cx="10" cy="14.6" r=".4" fill="currentColor"/></svg><span class="lbl">Guide</span></button>
   <button id="btnTheme" class="hbtn icon" title="Basculer thème clair / sombre"></button>
   <button id="btnOptions" class="hbtn icon" title="Options (notifications, thème, sauvegarde)"></button>
   <input type="file" id="fileImport" accept=".json,application/json" hidden>
 </header>
+<div id="words"></div>
+<div id="printHead"></div>
 <main id="board"></main>
 <footer id="footer"></footer>
 <div id="palette" class="pop"></div>
@@ -271,11 +365,18 @@ const TABS = [
 ];
 const COLORS = ['#3B82F6','#F59E0B','#10B981','#8B5CF6','#EC4899','#14B8A6','#EF4444','#64748B'];
 const PRIO = ['Normale', 'Importante', 'Urgente'];
-const APP_VERSION = '01.00';
+const APP_VERSION = '01.10';
 const AUTHOR = 'Leroy Aurélien';
-const REMINDERS = [[null, 'Aucun rappel'], [0, "À l'heure prévue"], [15, '15 min avant'], [60, '1 h avant'], [1440, 'La veille'], [2880, '2 jours avant'], [10080, '1 semaine avant']];
+const REMINDERS = [[null, 'Aucun rappel'], [0, "À l'heure prévue"], [15, '15 min avant'], [60, '1 h avant'], [1440, 'La veille'], [2880, '2 jours avant'], [10080, '1 semaine avant'], ['custom', 'Date et heure précises…']];
 const DEFAULT_HOUR = '08:00'; // heure utilisée pour les rappels d'une date sans heure
 const ICON = {
+  print: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 7.5V2.8h9v4.7"/><rect x="2.5" y="7.5" width="15" height="7" rx="1.5"/><path d="M5.5 12h9v5.2h-9z"/></svg>',
+  note:  '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h9l3 3v11H4z"/><path d="M7 8h6M7 11h6M7 14h3.5"/></svg>',
+  zoom:  '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.6 12.6 17 17M8.5 6.3v4.4M6.3 8.5h4.4"/></svg>',
+  side:  '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><path d="M12.5 3.5v13" /><path d="M14.3 7h1.5M14.3 9.5h1.5M14.3 12h1.5" stroke-linecap="round"/></svg>',
+  swap:  '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h12M13 4l3 3-3 3M16 13H4M7 10l-3 3 3 3"/></svg>',
+  full:  '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V3h5M17 8V3h-5M3 12v5h5M17 12v5h-5"/></svg>',
+  words: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5V4a1 1 0 0 1 1-1h6.5l6.5 6.5-7.5 7.5z"/><circle cx="7" cy="7" r="1.2"/></svg>',
   bell:  '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8a5 5 0 0 1 10 0c0 4 1.6 5.5 1.6 5.5H3.4S5 12 5 8z"/><path d="M8.3 16.5a1.8 1.8 0 0 0 3.4 0"/></svg>',
   cal:   '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="14" height="12.5" rx="2"/><path d="M3 8.5h14M7 2.8v3.4M13 2.8v3.4"/></svg>',
   gear:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
@@ -318,12 +419,17 @@ function normalize(s) {
     l.tasks = Array.isArray(l.tasks) ? l.tasks : [];
     l.tasks.forEach(t => {
       t.id ||= uid(); t.text = String(t.text ?? ''); t.done = !!t.done; t.prio = [0,1,2].includes(t.prio) ? t.prio : 0;
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(t.due || '')) { delete t.due; delete t.time; t.remind = null; }
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(t.due || '')) { delete t.due; delete t.time; if (t.remind !== 'custom') t.remind = null; }
       if (!/^\d{2}:\d{2}$/.test(t.time || '')) delete t.time;
       t.remind = REMINDERS.some(x => x[0] === t.remind) ? t.remind : null;
+      if (t.remind === 'custom' && !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(t.remindCustom || '')) t.remind = null;
+      if (typeof t.note !== 'string' || !t.note.trim()) delete t.note;
     });
   }));
   s.settings = Object.assign({ notify: true, tips: true }, s.settings || {});
+  s.settings.words = Object.assign({ production: false, social: false, todo: false }, s.settings.words || {});
+  s.words = s.words || {}; TABS.forEach(t => { if (!Array.isArray(s.words[t.id])) s.words[t.id] = []; });
+  s.ui = Object.assign({ zoom: 100, side: 'right', sideIdx: {} }, s.ui || {});
   return s;
 }
 const curLists = () => state.tabs[state.activeTab];
@@ -393,6 +499,7 @@ function newList() {
   const l = mkList('Nouvelle liste', lists.length);
   l.color = COLORS.find(c => !used.has(c)) || l.color;
   lists.push(l);
+  state.ui.sideIdx[state.activeTab] = lists.length - 1;
   focusAfter = { sel: `.col[data-id="${l.id}"] .col-title`, selectAll: true };
   commit();
   requestAnimationFrame(() => { board.scrollLeft = board.scrollWidth; });
@@ -450,7 +557,7 @@ function moveListToTab(listId, tabId) {
 }
 
 /* ============ Rendu ============ */
-function render() { renderTabs(); renderBoard(); renderBell(); if (drawerEl.classList.contains('open')) renderDrawer(); }
+function render() { renderTabs(); renderWords(); renderBoard(); renderBell(); if (drawerEl.classList.contains('open')) renderDrawer(); }
 
 function renderTabs() {
   tabsEl.innerHTML = '';
@@ -486,12 +593,17 @@ function renderBoard() {
     const b = el('button', 'bigbtn', '+ Créer une liste'); b.onclick = newList; e.append(b);
     board.append(e); return;
   }
-  lists.forEach(l => board.append(renderList(l)));
-  const add = el('button', 'addcol', '+ Nouvelle liste'); add.onclick = newList; board.append(add);
-  board.scrollLeft = scroll;
+  if (isSb()) {
+    const i = sideIndex();
+    board.append(renderSbNav(lists, i), renderList(lists[i]));
+  } else {
+    lists.forEach(l => board.append(renderList(l)));
+    const add = el('button', 'addcol', '+ Nouvelle liste'); add.onclick = newList; board.append(add);
+    board.scrollLeft = scroll;
+  }
   if (focusAfter) {
     const f = board.querySelector(focusAfter.sel);
-    if (f) { if (f._edit) f._edit(focusAfter.selectAll); else f.focus(); }
+    if (f) { if (f._edit) f._edit(focusAfter.selectAll, focusAfter.suffix); else f.focus(); }
     focusAfter = null;
   }
 }
@@ -505,9 +617,10 @@ function renderList(l) {
   head.append(el('span', 'grip', '⠿'));
   const title = el('div', 'col-title'); title.textContent = l.title;
   title.title = 'Cliquer pour renommer · glisser pour déplacer';
-  title._edit = selectAll => {
+  title._edit = (selectAll, suffix) => {
     if (title.isContentEditable) return;
     const orig = l.title;
+    if (suffix) title.textContent = l.title + suffix;
     makeEditable(title); title.spellcheck = false; title.focus(); caretEnd(title, selectAll);
     title.onkeydown = e => {
       if (e.key === 'Enter') { e.preventDefault(); title.blur(); col.querySelector('.add').focus(); }
@@ -520,13 +633,16 @@ function renderList(l) {
     };
   };
   title.onclick = () => title._edit(false);
+  title.dataset.list = l.id;
   const colorBtn = el('button', 'ibtn colorbtn', '<span class="swatch"></span>'); colorBtn.title = 'Changer la couleur';
   colorBtn.onclick = e => { e.stopPropagation(); pal.classList.contains('open') && pal.dataset.for === l.id ? closePal() : openPal(colorBtn, l); };
   const sortBtn = el('button', 'ibtn', ICON.sort); sortBtn.title = 'Trier par priorité (urgent en haut)';
   sortBtn.onclick = () => sortByPrio(l);
+  const printBtn = el('button', 'ibtn', ICON.print); printBtn.title = 'Imprimer cette liste (Ctrl+P = tout l\'onglet)';
+  printBtn.onclick = () => printList(l, col);
   const delBtn = el('button', 'ibtn danger', ICON.trash); delBtn.title = 'Supprimer la liste (annulable)';
   delBtn.onclick = () => deleteList(l);
-  head.append(title, colorBtn, sortBtn, delBtn);
+  head.append(title, colorBtn, sortBtn, printBtn, delBtn);
 
   // glisser la colonne depuis l'en-tête (hors titre/boutons)
   head.addEventListener('mousedown', e => { if (!e.target.closest('.ibtn') && !title.isContentEditable) col.draggable = true; });
@@ -586,16 +702,42 @@ function renderList(l) {
 
   // dépôt de tâches n'importe où dans la colonne
   col.addEventListener('dragover', e => {
-    if (!drag || drag.type !== 'task') return;
-    e.preventDefault(); e.dataTransfer.dropEffect = 'move';
-    placePh(zone, e.clientY);
+    if (!drag) return;
+    if (drag.type === 'task') { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; placePh(zone, e.clientY); return; }
+    if (drag.type !== 'word') return;
+    clearWordTarget();
+    if (isEditableTarget(e.target)) { ph.remove(); return; }       // dépôt natif dans un champ en cours de saisie
+    e.preventDefault(); e.dataTransfer.dropEffect = 'copy';
+    const tgt = e.target.closest('.task:not(.done)');
+    if (tgt) { ph.remove(); tgt.classList.add('wordtarget'); }
+    else if (e.target.closest('.col-head')) { ph.remove(); }
+    else placePh(zone, e.clientY);
   });
+  col.addEventListener('dragleave', e => { if (!col.contains(e.relatedTarget)) { clearWordTarget(); } });
   col.addEventListener('drop', e => {
-    if (!drag || drag.type !== 'task') return;
-    e.preventDefault();
-    const idx = phIndex(zone); ph.remove();
-    const d = drag; drag = null;
-    moveTask(d.listId, d.taskId, l.id, idx);
+    if (!drag) return;
+    if (drag.type === 'task') {
+      e.preventDefault();
+      const idx = phIndex(zone); ph.remove();
+      const d = drag; drag = null;
+      moveTask(d.listId, d.taskId, l.id, idx); return;
+    }
+    if (drag.type !== 'word' || isEditableTarget(e.target)) return;
+    e.preventDefault(); clearWordTarget();
+    const word = drag.word, idx = phIndex(zone); ph.remove(); drag = null;
+    const tgt = e.target.closest('.task:not(.done)');
+    if (tgt) {
+      const t = l.tasks.find(x => x.id === tgt.dataset.id);
+      if (t) { t.text = t.text.replace(/\s+$/, '') + ' ' + word; focusAfter = { sel: `.task[data-id="${t.id}"] .text`, suffix: ' ' }; commit(); }
+      return;
+    }
+    if (e.target.closest('.col-head')) {
+      l.title = l.title.replace(/\s+$/, '') + ' ' + word; focusAfter = { sel: `.col[data-id="${l.id}"] .col-title` }; commit(); return;
+    }
+    const t = { id: uid(), text: word, done: false, prio: 0 };
+    insertOpen(l, t, idx);
+    focusAfter = { sel: `.task[data-id="${t.id}"] .text`, suffix: ' ' };
+    commit();
   });
 
   col.append(head, stats, add, body);
@@ -617,10 +759,16 @@ function renderTask(l, t) {
   const tx = el('div', 'text'); tx.textContent = t.text;
   if (!t.done) { tx.title = 'Cliquer pour modifier'; tx.onclick = () => startEdit(l, t, row, tx); }
   main.append(tx);
-  if (t.due) {
+  if (t.note != null) {
+    const nd = el('div', 'note'); nd.textContent = t.note;
+    if (!t.done) { nd.title = 'Cliquer pour modifier la note'; nd.onclick = () => startNoteEdit(l, t, row, nd); nd._edit = (sa, suffix) => startNoteEdit(l, t, row, nd, suffix); }
+    main.append(nd);
+  }
+  tx._edit = (sa, suffix) => startEdit(l, t, row, tx, suffix);
+  if (t.due || t.remind === 'custom') {
     const chip = el('button', 'chip ' + (t.done ? '' : isRinging(t) ? 'ring' : dueState(t)));
-    chip.innerHTML = ICON.cal + '<span></span>' + (t.remind != null && !t.done ? ICON.bell : '');
-    chip.querySelector('span').textContent = fmtDue(t);
+    chip.innerHTML = (t.due ? ICON.cal : '') + '<span></span>' + (t.remind != null && !t.done ? ICON.bell : '');
+    chip.querySelector('span').textContent = t.due ? fmtDue(t) : fmtStamp(remindAt(t));
     chip.title = t.done ? '' : 'Modifier la date / le rappel' + (t.remind != null ? `\nRappel : ${remindLabel(t)}` : '');
     chip.onclick = e => { e.stopPropagation(); if (!t.done) openDatePop(chip, l, t); };
     main.append(chip);
@@ -629,11 +777,19 @@ function renderTask(l, t) {
   const del = el('button', 'ibtn danger', ICON.x); del.title = 'Supprimer (annulable)';
   del.onclick = () => deleteTask(l, t);
 
-  if (t.done) row.append(cb, main, del);
+  if (t.done) { const acts = el('div', 'acts'); acts.append(del); row.append(cb, main, acts); }
   else {
     const calBtn = el('button', 'ibtn calbtn', ICON.cal); calBtn.title = 'Date et rappel';
     calBtn.onclick = e => { e.stopPropagation(); openDatePop(calBtn, l, t); };
-    row.append(cb, pr, main, calBtn, del);
+    const noteBtn = el('button', 'ibtn', ICON.note); noteBtn.title = t.note != null ? 'Modifier la note' : 'Ajouter une note';
+    noteBtn.onclick = e => {
+      e.stopPropagation();
+      let nd = main.querySelector('.note');
+      if (!nd) { nd = el('div', 'note'); main.insertBefore(nd, tx.nextSibling); }
+      startNoteEdit(l, t, row, nd);
+    };
+    const acts = el('div', 'acts'); acts.append(noteBtn, calBtn, del);
+    row.append(cb, pr, main, acts);
   }
 
   row.addEventListener('dragstart', e => {
@@ -647,9 +803,28 @@ function renderTask(l, t) {
   return row;
 }
 
-function startEdit(l, t, row, tx) {
+function startNoteEdit(l, t, row, nd, suffix) {
+  if (nd.isContentEditable) return;
+  const orig = t.note || '';
+  if (suffix) nd.textContent = orig + suffix;
+  row.draggable = false; makeEditable(nd); nd.focus(); caretEnd(nd);
+  nd.onkeydown = e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); nd.blur(); }
+    if (e.key === 'Escape') { nd.textContent = orig; nd.blur(); }
+  };
+  nd.onblur = () => {
+    nd.contentEditable = 'false'; row.draggable = true; nd.onblur = nd.onkeydown = null;
+    const v = nd.textContent.replace(/\s+$/, '').replace(/^\s+/, '');
+    if (v === orig) { if (!v) nd.remove(); return; }
+    if (v) t.note = v; else delete t.note;
+    commit();
+  };
+}
+
+function startEdit(l, t, row, tx, suffix) {
   if (tx.isContentEditable) return;
   const orig = t.text;
+  if (suffix) tx.textContent = t.text + suffix;
   row.draggable = false; makeEditable(tx); tx.focus(); caretEnd(tx);
   tx.onkeydown = e => {
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); tx.blur(); }
@@ -745,6 +920,9 @@ document.addEventListener('keydown', e => {
     if ($('.modal.open')) { document.querySelectorAll('.modal.open').forEach(m => m.classList.remove('open')); return; }
     if (drawerEl.classList.contains('open')) { closeDrawer(); return; }
   }
+  if ((e.ctrlKey || e.metaKey) && ['+', '=', '-', '0'].includes(e.key)) {
+    e.preventDefault(); setZoom(e.key === '0' ? 100 : state.ui.zoom + (e.key === '-' ? -10 : 10)); return;
+  }
   if ((e.ctrlKey || e.metaKey) && ['1', '2', '3'].includes(e.key)) {
     e.preventDefault(); if (document.activeElement) document.activeElement.blur();
     state.activeTab = TABS[+e.key - 1].id; commit(); return;
@@ -752,6 +930,9 @@ document.addEventListener('keydown', e => {
   if (isEditing()) return;
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && undoSnap) { e.preventDefault(); undo(); }
   if (e.key === '?') { e.preventDefault(); openGuide(); return; }
+  if (isSb() && !e.ctrlKey && !e.altKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !$('.modal.open') && !dpEl.classList.contains('open')) {
+    e.preventDefault(); stepList(e.key === 'ArrowLeft' ? -1 : 1); return;
+  }
   if (e.altKey && e.key.toLowerCase() === 'n') { e.preventDefault(); newList(); }
 });
 
@@ -765,24 +946,30 @@ const GUIDE = [
   ['Modifier un texte',         'Clic dessus, puis Entrée pour valider, Échap pour annuler', ['Clic'], 'Tâches'],
   ['Terminer',                  'Cocher la case : la tâche descend dans « Terminées »', ['☑ Cocher'], 'Tâches'],
   ['Réorganiser',               'Glisser une tâche, dans sa liste ou vers une autre', ['Glisser'], 'Tâches'],
-  ['Date et rappel',            'Icône calendrier au survol de la tâche (ou clic sur sa date)', ['Clic 📅'], 'Tâches'],
+  ['Date et rappel',            'Icône calendrier au survol (rappel possible à une date et heure précises)', ['Clic 📅'], 'Tâches'],
+  ['Note',                      'Icône note au survol : un détail sous la tâche (Maj+Entrée = retour à la ligne)', ['Clic 📝'], 'Tâches'],
+  ['Mots rapides',              'Glisser un mot de la barre dans une liste, une tâche ou un titre (à activer dans Options)', ['Glisser'], 'Tâches'],
   ['Nouvelle liste',            'Bouton « + Nouvelle liste »',     ['Alt','N'], 'Listes'],
   ['Renommer une liste',        'Clic sur son titre',              ['Clic'], 'Listes'],
   ['Déplacer une liste',        'Glisser son en-tête',             ['Glisser'], 'Listes'],
   ['Changer une liste d\'onglet','Déposer son en-tête sur un onglet', ['Glisser → onglet'], 'Listes'],
   ['Trier par priorité',        'Icône ⇅ : urgent en haut',        ['⇅ Icône'], 'Listes'],
   ['Couleur de la liste',       'Clic sur la pastille de couleur', ['Clic ●'], 'Listes'],
+  ['Imprimer',                  'Icône imprimante d\'une liste, ou tout l\'onglet', ['Ctrl','P'], 'Listes'],
   ['Supprimer',                 'Corbeille (liste) ou ✕ (tâche)',  ['Annuler','Ctrl','Z'], 'Général'],
   ['Changer d\'onglet',         'Production / Social / À faire',   ['Ctrl','1·2·3'], 'Général'],
   ['Échéances et rappels',      'Cloche en haut : rappels, en retard, aujourd\'hui, à venir', ['Clic 🔔'], 'Général'],
   ['Thème clair / sombre',      'Bouton soleil / lune en haut',    ['☀ / ☾'], 'Général'],
   ['Options',                   'Notifications, thème, astuces, sauvegarde', ['Clic ⚙'], 'Général'],
+  ['Zoom',                      'Loupe = mode zoom (150 %), ou − / + dans l\'en-tête', ['Ctrl','+ / −'], 'Général'],
+  ['Mode sidebar',              'Range Suidepro sur un bord de l\'écran, une liste à la fois', ['Clic ▯'], 'Général'],
+  ['Liste suivante (sidebar)',  'Flèches ‹ › ou clavier',         ['←','→'], 'Général'],
   ['Ouvrir ce guide',           'Bouton « Guide »',                ['F1'], 'Général'],
 ];
 // lignes affichées en permanence dans le fond d'écran (les plus utiles)
 const BG_KEYS = ['Ajouter une tâche','Tâche importante','Tâche urgente','Changer la priorité','Modifier un texte','Réorganiser',
-  'Date et rappel','Échéances et rappels','Changer une liste d\'onglet','Trier par priorité','Supprimer','Changer d\'onglet','Nouvelle liste','Ouvrir ce guide'];
-function keysHTML(ks) { return ks.map(k => /^(Clic|Glisser|Annuler|⇅|☑|☀)/.test(k) ? `<span>${k}</span>` : `<kbd>${k}</kbd>`).join(' '); }
+  'Date et rappel','Note','Échéances et rappels','Supprimer','Zoom','Mode sidebar','Changer d\'onglet','Ouvrir ce guide'];
+function keysHTML(ks) { return ks.map(k => /^(Clic|Glisser|Annuler|⇅|☑|☀|←|→)/.test(k) ? `<span>${k}</span>` : `<kbd>${k}</kbd>`).join(' '); }
 function renderGuides() {
   const bg = $('#bgGuide');
   bg.style.display = state.settings.tips ? '' : 'none';
@@ -815,7 +1002,13 @@ function dueAt(t) {
   if (!t.due) return null;
   const d = parseDay(t.due); const [h, mi] = (t.time || DEFAULT_HOUR).split(':').map(Number); d.setHours(h, mi, 0, 0); return d;
 }
-function remindAt(t) { const d = dueAt(t); return d && t.remind != null ? new Date(d - t.remind * 60000) : null; }
+function remindAt(t) {
+  if (t.remind === 'custom') return t.remindCustom ? new Date(t.remindCustom) : null;
+  const d = dueAt(t); return d && t.remind != null ? new Date(d - t.remind * 60000) : null;
+}
+const keyAt = t => dueAt(t) || remindAt(t);
+const fmtStamp = d => d ? `${fmtDay(isoDay(d))} · ${pad(d.getHours())}:${pad(d.getMinutes())}` : '';
+const toLocalInput = d => `${isoDay(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 function dayDiff(s) { const a = parseDay(s), b = new Date(); b.setHours(0, 0, 0, 0); return Math.round((a - b) / 86400000); }
 function fmtDay(s, long) {
   const n = dayDiff(s);
@@ -825,6 +1018,7 @@ function fmtDay(s, long) {
 function fmtDue(t) { return fmtDay(t.due) + (t.time ? ' · ' + t.time : ''); }
 function remindLabel(t) {
   const r = remindAt(t); if (!r) return '';
+  if (t.remind === 'custom') return `le ${fmtDay(isoDay(r), true)} à ${pad(r.getHours())}:${pad(r.getMinutes())}`;
   return `${REMINDERS.find(x => x[0] === t.remind)[1].toLowerCase()} — ${fmtDay(isoDay(r), true)} à ${pad(r.getHours())}:${pad(r.getMinutes())}`;
 }
 function dueState(t) {
@@ -846,16 +1040,27 @@ function openDatePop(anchor, l, t) {
     <label>Date<input type="date" class="dp-date"></label>
     <label>Heure <small>(facultatif)</small><input type="time" class="dp-time"></label>
     <label>Rappel<select class="dp-rem">${REMINDERS.map(([v, n]) => `<option value="${v ?? ''}">${n}</option>`).join('')}</select></label>
+    <label class="dp-cw">Me le rappeler le<input type="datetime-local" class="dp-custom"></label>
     <div class="dp-note"></div>
-    <div class="dp-foot"><button class="linkbtn dp-clear">Retirer la date</button><button class="bigbtn small dp-ok">OK</button></div>`;
+    <div class="dp-foot"><button class="linkbtn dp-clear">Tout retirer</button><button class="bigbtn small dp-ok">OK</button></div>`;
   const dDate = dpEl.querySelector('.dp-date'), dTime = dpEl.querySelector('.dp-time'), dRem = dpEl.querySelector('.dp-rem'), note = dpEl.querySelector('.dp-note');
-  dDate.value = t.due || ''; dTime.value = t.time || ''; dRem.value = t.remind ?? '';
+  const dCustom = dpEl.querySelector('.dp-custom'), cw = dpEl.querySelector('.dp-cw');
+  dDate.value = t.due || ''; dTime.value = t.time || ''; dRem.value = t.remind ?? ''; dCustom.value = t.remindCustom || '';
   const showNote = () => {
-    note.textContent = !t.due ? 'Choisissez une date.' : t.remind != null ? `🔔 Rappel ${remindLabel(t)}` : 'Pas de rappel : la date reste affichée sur la tâche.';
+    cw.style.display = dRem.value === 'custom' ? '' : 'none';
+    note.textContent = t.remind != null && remindAt(t) ? `🔔 Rappel ${remindLabel(t)}`
+      : !t.due ? 'Choisissez une date, ou un rappel à date et heure précises.' : 'Pas de rappel : la date reste affichée sur la tâche.';
   };
   const apply = () => {
-    if (!dDate.value) { delete t.due; delete t.time; t.remind = null; }
-    else { t.due = dDate.value; if (dTime.value) t.time = dTime.value; else delete t.time; t.remind = dRem.value === '' ? null : +dRem.value; }
+    if (dRem.value === 'custom' && !dCustom.value) {
+      const base = dDate.value ? parseDay(dDate.value) : new Date();
+      if (dDate.value) { const [h, mi] = (dTime.value || DEFAULT_HOUR).split(':').map(Number); base.setHours(h, mi, 0, 0); }
+      else { base.setMinutes(0, 0, 0); base.setHours(base.getHours() + 1); }
+      dCustom.value = toLocalInput(base);
+    }
+    if (dRem.value === 'custom') t.remindCustom = dCustom.value; else delete t.remindCustom;
+    if (!dDate.value) { delete t.due; delete t.time; t.remind = dRem.value === 'custom' ? 'custom' : null; }
+    else { t.due = dDate.value; if (dTime.value) t.time = dTime.value; else delete t.time; t.remind = dRem.value === '' ? null : dRem.value === 'custom' ? 'custom' : +dRem.value; }
     t.notified = false; t.remindAck = false;
     if (t.remind != null) askNotifPermission();
     showNote(); commit();
@@ -865,16 +1070,16 @@ function openDatePop(anchor, l, t) {
     if (q === 'mon') d.setDate(d.getDate() + (((8 - d.getDay()) % 7) || 7)); else d.setDate(d.getDate() + +q);
     dDate.value = isoDay(d); apply();
   });
-  dDate.onchange = dTime.onchange = dRem.onchange = apply;
+  dDate.onchange = dTime.onchange = dRem.onchange = dCustom.onchange = apply;
   dpEl.querySelectorAll('input,select').forEach(i => i.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); closeDatePop(); } });
-  dpEl.querySelector('.dp-clear').onclick = () => { dDate.value = ''; apply(); closeDatePop(); };
+  dpEl.querySelector('.dp-clear').onclick = () => { dDate.value = ''; dRem.value = ''; apply(); closeDatePop(); };
   dpEl.querySelector('.dp-ok').onclick = closeDatePop;
   showNote();
   dpEl.classList.add('open');
   const r = anchor.getBoundingClientRect(), h = dpEl.offsetHeight, w = dpEl.offsetWidth;
   dpEl.style.left = Math.max(10, Math.min(r.left - 20, innerWidth - w - 10)) + 'px';
   dpEl.style.top = (r.bottom + h + 10 < innerHeight ? r.bottom + 6 : Math.max(10, r.top - h - 6)) + 'px';
-  if (!t.due) dDate.focus();
+  if (!t.due && t.remind !== 'custom') dDate.focus();
 }
 function closeDatePop() { dpEl.classList.remove('open'); dpEl.dataset.for = ''; }
 document.addEventListener('mousedown', e => {
@@ -893,6 +1098,7 @@ function renderBell() {
 function goToTask(id) {
   for (const { t, l, tab } of allTasks()) if (t.id === id) {
     state.activeTab = tab.id; if (t.done) l.showDone = true;
+    state.ui.sideIdx[tab.id] = state.tabs[tab.id].indexOf(l);
     commit();
     requestAnimationFrame(() => {
       const row = board.querySelector(`.task[data-id="${id}"]`); if (!row) return;
@@ -903,11 +1109,11 @@ function goToTask(id) {
   }
 }
 function renderDrawer() {
-  const items = [...allTasks()].filter(x => !x.t.done && x.t.due).sort((a, b) => dueAt(a.t) - dueAt(b.t));
+  const items = [...allTasks()].filter(x => !x.t.done && keyAt(x.t)).sort((a, b) => keyAt(a.t) - keyAt(b.t));
   const groups = [['ring', '🔔 Rappels', 'r'], ['late', 'En retard', 'r'], ['today', "Aujourd'hui", 'o'], ['tomorrow', 'Demain', ''], ['week', '7 prochains jours', ''], ['later', 'Plus tard', '']];
   const by = Object.fromEntries(groups.map(g => [g[0], []]));
   items.forEach(x => {
-    const n = dayDiff(x.t.due), st = dueState(x.t);
+    const n = dayDiff(isoDay(keyAt(x.t))), st = dueState(x.t);
     by[isRinging(x.t) ? 'ring' : st === 'late' ? 'late' : n === 0 ? 'today' : n === 1 ? 'tomorrow' : n <= 7 ? 'week' : 'later'].push(x);
   });
   drawerEl.innerHTML = `<div class="dr-head"><h2>Échéances</h2><button class="ibtn" title="Fermer (Échap)">${ICON.x}</button></div><div class="dr-body"></div>
@@ -923,7 +1129,7 @@ function renderDrawer() {
       const it = el('div', 'ditem'); it.style.setProperty('--c', l.color);
       it.innerHTML = `<div class="dmain"><div class="dt"></div><div class="ds"></div></div>`;
       it.querySelector('.dt').textContent = (t.prio === 2 ? '🔴 ' : t.prio === 1 ? '🟠 ' : '') + t.text;
-      it.querySelector('.ds').textContent = `${fmtDue(t)} · ${tab.label} › ${l.title}`;
+      it.querySelector('.ds').textContent = `${t.due ? fmtDue(t) : '🔔 ' + fmtStamp(remindAt(t))} · ${tab.label} › ${l.title}`;
       it.title = 'Aller à la tâche';
       it.onclick = () => goToTask(t.id);
       if (k === 'ring') {
@@ -951,7 +1157,7 @@ function askNotifPermission() {
 function notify(t, l, tab) {
   if (!state.settings.notify || !notifSupported() || Notification.permission !== 'granted') return;
   try {
-    const n = new Notification('Suidepro — Rappel', { body: `${t.text}\n${fmtDue(t)} · ${tab.label} › ${l.title}`, icon: 'icons/icon-192.png', tag: t.id, silent: true });
+    const n = new Notification('Suidepro — Rappel', { body: `${t.text}\n${t.due ? fmtDue(t) : fmtStamp(remindAt(t))} · ${tab.label} › ${l.title}`, icon: 'icons/icon-192.png', tag: t.id, silent: true });
     n.onclick = () => { window.focus(); goToTask(t.id); n.close(); };
   } catch {}
 }
@@ -987,6 +1193,8 @@ function renderOptions() {
     <div class="opt"><div class="od"><b>Notifications Windows</b><span>Petite fenêtre en bas de l'écran quand un rappel arrive.</span><br>${perm}</div><input type="checkbox" class="switch o-notif" ${state.settings.notify ? 'checked' : ''}></div>
     <div class="opt"><div class="od"><b>Thème</b><span>Apparence de l'application.</span></div><div class="seg"><button class="o-light ${dark ? '' : 'on'}">☀ Clair</button><button class="o-dark ${dark ? 'on' : ''}">☾ Sombre</button></div></div>
     <div class="opt"><div class="od"><b>Astuces en fond d'écran</b><span>Rappel des raccourcis derrière les listes.</span></div><input type="checkbox" class="switch o-tips" ${state.settings.tips ? 'checked' : ''}></div>
+    <div class="opt"><div class="od"><b>Mots rapides</b><span>Une barre de mots à glisser (prénoms, machines, mots fréquents), propre à chaque onglet.</span></div>
+      <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">${TABS.map(tb => `<label style="display:flex;gap:8px;align-items:center;font-size:13px">${tb.label}<input type="checkbox" class="switch o-words" data-tab="${tb.id}" ${state.settings.words[tb.id] ? 'checked' : ''}></label>`).join('')}</div></div>
     <div class="opt"><div class="od"><b>Sauvegarde</b><span>Fichier .json de toutes les listes, pour changer de PC ou garder une copie de sécurité.</span></div><button class="obtn o-exp">Sauvegarder</button><button class="obtn o-imp">Restaurer</button></div>
     <p class="sub" style="margin-top:14px;font-size:12px">Suidepro — Version ${APP_VERSION} — ${AUTHOR}</p>`;
   card.querySelector('.close').onclick = () => closeModal('options');
@@ -995,6 +1203,7 @@ function renderOptions() {
   card.querySelector('.o-light').onclick = () => { state.theme = 'light'; applyTheme('light'); save(); renderOptions(); };
   card.querySelector('.o-dark').onclick = () => { state.theme = 'dark'; applyTheme('dark'); save(); renderOptions(); };
   card.querySelector('.o-tips').onchange = e => { state.settings.tips = e.target.checked; save(); renderGuides(); };
+  card.querySelectorAll('.o-words').forEach(c => c.onchange = () => { state.settings.words[c.dataset.tab] = c.checked; commit(); });
   card.querySelector('.o-exp').onclick = doExport;
   card.querySelector('.o-imp').onclick = () => $('#fileImport').click();
 }
@@ -1004,6 +1213,190 @@ $('#btnOptions').innerHTML = ICON.gear;
 $('#btnOptions').onclick = openOptions;
 $('#options').addEventListener('mousedown', e => { if (e.target.id === 'options') closeModal('options'); });
 $('#footer').textContent = `${AUTHOR} - 2026 - Tous droits réservés - Version ${APP_VERSION}`;
+
+/* ============ Zoom ============ */
+function setZoom(z) {
+  z = Math.max(70, Math.min(200, Math.round(z / 10) * 10));
+  state.ui.zoom = z; applyZoom(); save();
+}
+function applyZoom() {
+  const z = state.ui.zoom;
+  document.documentElement.style.setProperty('--zoom', z / 100);
+  $('#zoomVal').textContent = z + ' %';
+  const m = $('#btnZoomMode'); m.classList.toggle('on', z > 100);
+  m.title = z > 100 ? 'Quitter le mode zoom (revenir à 100 %)' : 'Mode zoom : agrandir d\'un clic (150 %)';
+}
+$('#btnZoomMode').innerHTML = ICON.zoom;
+$('#btnZoomMode').onclick = () => setZoom(state.ui.zoom > 100 ? 100 : 150);
+$('#zoomIn').onclick = () => setZoom(state.ui.zoom + 10);
+$('#zoomOut').onclick = () => setZoom(state.ui.zoom - 10);
+$('#zoomVal').onclick = () => setZoom(100);
+document.addEventListener('wheel', e => { if (e.ctrlKey && state) { e.preventDefault(); setZoom(state.ui.zoom + (e.deltaY < 0 ? 10 : -10)); } }, { passive: false });
+
+/* ============ Mode sidebar ============ */
+const SB_WIDTH = 420, SB_BREAK = 620;
+const isSb = () => document.body.classList.contains('sb');
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: window-controls-overlay)').matches;
+const isSbPopup = () => new URLSearchParams(location.search).has('sidebar');
+function updateLayout() {
+  const sb = innerWidth < SB_BREAK;
+  if (sb !== isSb()) { document.body.classList.toggle('sb', sb); if (state) render(); }
+}
+addEventListener('resize', updateLayout);
+function sideIndex() {
+  const n = curLists().length; let i = state.ui.sideIdx[state.activeTab] || 0;
+  i = Math.max(0, Math.min(n - 1, i)); state.ui.sideIdx[state.activeTab] = i; return i;
+}
+function stepList(d) {
+  const n = curLists().length; if (n < 2) return;
+  state.ui.sideIdx[state.activeTab] = (sideIndex() + d + n) % n; save(); renderBoard();
+}
+function renderSbNav(lists, i) {
+  const nav = el('div', 'sbnav'); nav.style.setProperty('--c', lists[i].color);
+  const prev = el('button', 'arr', '‹'), next = el('button', 'arr', '›');
+  prev.title = 'Liste précédente (←)'; next.title = 'Liste suivante (→)';
+  prev.onclick = () => stepList(-1); next.onclick = () => stepList(1);
+  // pendant un glisser, survoler une flèche change de liste
+  [[prev, -1], [next, 1]].forEach(([b, d]) => {
+    let tm = null;
+    b.addEventListener('dragover', e => { if (!drag || drag.type === 'list') return; e.preventDefault(); b.classList.add('hot');
+      if (!tm) tm = setTimeout(() => { tm = null; stepList(d); }, 550); });
+    b.addEventListener('dragleave', () => { b.classList.remove('hot'); clearTimeout(tm); tm = null; });
+  });
+  const mid = el('div', 'mid', '<div class="nm"></div><div class="sbdots"></div>');
+  mid.querySelector('.nm').textContent = `${lists[i].title}  (${i + 1}/${lists.length})`;
+  lists.forEach((l, k) => {
+    const d = el('button', k === i ? 'on' : ''); d.title = l.title; d.style.setProperty('--c', l.color);
+    d.onclick = () => { state.ui.sideIdx[state.activeTab] = k; save(); renderBoard(); };
+    mid.querySelector('.sbdots').append(d);
+  });
+  nav.append(prev, mid, next);
+  return nav;
+}
+function sbGeom(side) {
+  const W = SB_WIDTH, sl = screen.availLeft || 0, st = screen.availTop || 0;
+  return { w: W, h: screen.availHeight, x: side === 'left' ? sl : sl + screen.availWidth - W, y: st };
+}
+function enterSidebar() {
+  const g = sbGeom(state.ui.side);
+  if (isStandalone() || isSbPopup()) {
+    try { localStorage.setItem('suidepro-prev-window', JSON.stringify({ x: screenX, y: screenY, w: outerWidth, h: outerHeight })); } catch {}
+    try { resizeTo(g.w, g.h); moveTo(g.x, g.y); } catch {}
+    setTimeout(() => { if (!isSb()) toast('Votre navigateur a refusé de redimensionner la fenêtre : rétrécissez-la à la main, l\'affichage s\'adapte tout seul.'); }, 600);
+    return;
+  }
+  if (savePending) writeNow();
+  const w = open(location.href.split(/[?#]/)[0] + '?sidebar=1', 'suidepro_sidebar', `popup=yes,width=${g.w},height=${g.h},left=${g.x},top=${g.y}`);
+  if (!w) toast('Fenêtre bloquée : autorisez les fenêtres pop-up pour Suidepro, ou rétrécissez simplement cette fenêtre.');
+}
+function exitSidebar() {
+  if (isSbPopup() && window.opener && !window.opener.closed) { try { window.opener.focus(); } catch {} window.close(); return; }
+  let prev = null; try { prev = JSON.parse(localStorage.getItem('suidepro-prev-window')); } catch {}
+  try {
+    if (prev && prev.w >= SB_BREAK) { resizeTo(prev.w, prev.h); moveTo(prev.x, prev.y); }
+    else { resizeTo(screen.availWidth, screen.availHeight); moveTo(screen.availLeft || 0, screen.availTop || 0); }
+  } catch {}
+  setTimeout(() => { if (isSb()) toast('Agrandissez la fenêtre (double-clic sur sa barre de titre) pour revenir à toutes les colonnes.'); }, 600);
+}
+function swapSide() {
+  state.ui.side = state.ui.side === 'right' ? 'left' : 'right'; save();
+  const g = sbGeom(state.ui.side);
+  try { moveTo(g.x, screenY); } catch {}
+  toast(state.ui.side === 'right' ? 'Sidebar à droite' : 'Sidebar à gauche');
+}
+$('#btnSide').innerHTML = ICON.side; $('#btnSide').onclick = enterSidebar;
+$('#btnSwap').innerHTML = ICON.swap; $('#btnSwap').onclick = swapSide;
+$('#btnFull').innerHTML = ICON.full; $('#btnFull').onclick = exitSidebar;
+
+/* ============ Impression ============ */
+function printList(l, col) {
+  if (savePending) writeNow();
+  document.body.classList.add('print-one'); col.classList.add('printing');
+  fillPrintHead(l.title);
+  window.print();
+}
+function fillPrintHead(listTitle) {
+  const tab = TABS.find(t => t.id === state.activeTab).label;
+  $('#printHead').innerHTML = '<span></span><small></small>';
+  $('#printHead span').textContent = `Suidepro — ${tab}${listTitle ? ' — ' + listTitle : ''}`;
+  $('#printHead small').textContent = 'imprimé le ' + new Date().toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' });
+}
+addEventListener('beforeprint', () => {
+  if (!document.body.classList.contains('print-one')) {
+    fillPrintHead('');
+    if (isSb()) { board.innerHTML = ''; curLists().forEach(l => board.append(renderList(l))); }   // tout l'onglet, même en sidebar
+  }
+});
+addEventListener('afterprint', () => {
+  document.body.classList.remove('print-one');
+  document.querySelectorAll('.col.printing').forEach(c => c.classList.remove('printing'));
+  renderBoard();
+});
+
+/* ============ Mots rapides ============ */
+const wordsEl = $('#words');
+const isEditableTarget = n => !!(n && n.closest && (n.closest('input,textarea') || n.isContentEditable || n.closest('[contenteditable="true"],[contenteditable="plaintext-only"]')));
+function clearWordTarget() { document.querySelectorAll('.wordtarget').forEach(x => x.classList.remove('wordtarget')); }
+function renderWords() {
+  const tab = state.activeTab, on = state.settings.words[tab];
+  wordsEl.classList.toggle('on', !!on); wordsEl.innerHTML = '';
+  if (!on) return;
+  const list = state.words[tab];
+  const lab = el('span', 'wl', ICON.words.replace('<svg ', '<svg width="14" height="14" ') + 'Mots rapides');
+  lab.title = 'Glissez un mot dans une liste (nouvelle tâche), sur une tâche ou un titre, ou cliquez dessus pendant que vous écrivez';
+  wordsEl.append(lab);
+  list.forEach((w, i) => {
+    const c = el('span', 'word'); c.draggable = true; c.title = 'Glisser dans une liste · clic = insérer dans le champ en cours';
+    c.append(document.createTextNode(w));
+    const x = el('button', 'wx', '×'); x.title = 'Retirer ce mot';
+    x.onclick = e => { e.stopPropagation(); snapshot(); list.splice(i, 1); commit(); toast(`Mot « ${w} » retiré`, true); };
+    c.append(x);
+    c.addEventListener('mousedown', () => { const a = document.activeElement;
+      wordSel = a && a.tagName === 'INPUT' && a.type !== 'checkbox' ? { el: a, s0: a.selectionStart, s1: a.selectionEnd } : a && a.isContentEditable ? { el: a } : null; });
+    c.addEventListener('click', e => { if (e.target !== x) insertWord(w); });
+    c.addEventListener('dragstart', e => {
+      closePal(); closeDatePop();
+      drag = { type: 'word', word: w };
+      e.dataTransfer.effectAllowed = 'copy'; e.dataTransfer.setData('text/plain', w + ' ');
+    });
+    c.addEventListener('dragend', () => { ph.remove(); clearWordTarget(); drag = null; });
+    wordsEl.append(c);
+  });
+  const add = el('button', 'wadd', '+ Mot'); add.title = 'Ajouter un mot rapide';
+  add.onclick = () => {
+    const inp = el('input', 'winput'); inp.placeholder = 'Prénom, mot… (Entrée)';
+    add.replaceWith(inp); inp.focus();
+    const done = keep => {
+      const v = inp.value.trim();
+      if (keep && v && !list.includes(v)) { list.push(v); }
+      commit();
+      if (keep && v) requestAnimationFrame(() => { const b = wordsEl.querySelector('.wadd'); b && b.click(); });
+    };
+    inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); inp.onblur = null; done(true); } if (e.key === 'Escape') { inp.onblur = null; done(false); } };
+    inp.onblur = () => done(true);
+  };
+  wordsEl.append(add);
+  if (!list.length) wordsEl.append(el('span', 'whint', 'Ajoutez des prénoms ou des mots fréquents, puis glissez-les dans vos listes.'));
+}
+let wordSel = null;
+function insertWord(w) {
+  const ws = wordSel; wordSel = null;
+  const a = ws && document.contains(ws.el) ? ws.el : null;
+  if (a && a.tagName === 'INPUT') {
+    a.focus();
+    const s0 = ws.s0 ?? a.value.length, s1 = ws.s1 ?? s0;
+    const pre = a.value.slice(0, s0), sep = pre && !/\s$/.test(pre) ? ' ' : '';
+    a.setRangeText(sep + w + ' ', s0, s1, 'end'); return;
+  }
+  if (a && a._edit) {          // texte, titre ou note en cours de modification : on reprend la saisie avec le mot
+    const cur = a.textContent.replace(/\s+$/, '');
+    a._edit(false, (cur ? ' ' : '') + w + ' ');
+    return;
+  }
+  toast('Glissez le mot dans une liste, ou cliquez d\'abord dans un champ de saisie.');
+}
+// sécurité : un glisser interrompu (élément retiré pendant le glisser)
+document.addEventListener('mousemove', e => { if (drag && e.buttons === 0 && drag.type !== 'list') { drag = null; ph.remove(); clearWordTarget(); } });
 
 /* ============ Thème ============ */
 function applyTheme(t) {
@@ -1028,6 +1421,8 @@ $('#btnTheme').onclick = () => {
     saveEl.textContent = '⚠ Stockage indisponible'; saveEl.className = 'err';
   }
   applyTheme(state.theme || document.documentElement.dataset.theme || 'light');
+  applyZoom();
+  document.body.classList.toggle('sb', innerWidth < SB_BREAK);
   renderGuides();
   render();
   tick(); setInterval(tick, 20000);
