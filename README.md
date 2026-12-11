@@ -24,6 +24,7 @@ Tout tient dans `index.html`. Les données sont stockées dans le navigateur (In
 - **Mode sidebar** : bouton à côté du zoom. Suidepro se range sur un bord de l'écran (gauche ou droite, bouton ⇄) et affiche une liste à la fois (flèches ‹ › ou ← →). L'affichage passe aussi tout seul en une colonne quand la fenêtre est étroite. Version installée : la fenêtre se redimensionne ; dans un onglet : une petite fenêtre s'ouvre (autoriser les pop-up si besoin).
 - **Notes** : icône note au survol d'une tâche (Maj+Entrée pour aller à la ligne).
 - **Rappel précis** : dans la fenêtre date, « Date et heure précises… » (possible même sans date d'échéance).
+- **Terminer une colonne** : bouton en bas de chaque colonne (ou déposer la colonne sur l'onglet « Terminé »). Elle disparaît du tableau mais reste dans l'onglet **Terminé** (`Ctrl+4`) avec toutes ses cases cochées ou non, ses notes et ses dates : recherche, filtre par onglet, rouvrir, imprimer, supprimer.
 - **Imprimer** : icône imprimante d'une liste, ou `Ctrl+P` pour tout l'onglet.
 - **Mots rapides** : à activer par onglet dans Options. Glisser un mot dans une liste crée une tâche qui commence par ce mot ; sur une tâche ou un titre, il s'ajoute au texte ; un clic l'insère dans le champ en cours.
 - Les notifications Windows ne fonctionnent que sur la version en ligne / installée (pas en ouvrant le fichier en local).

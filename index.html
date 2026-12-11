@@ -274,6 +274,54 @@ body.sb .acts{position:static;display:flex;background:none;border:0;box-shadow:n
 body.sb .task .acts .ibtn{opacity:.55}
 body.sb #zoomIn,body.sb #zoomOut{display:none}
 body.sb .brand span{display:none}
+/* ---------- Terminer une colonne / onglet Terminé ---------- */
+.finish{margin:0 10px 10px;border:1px dashed var(--line2);background:none;color:var(--muted);border-radius:8px;padding:7px 10px;font-weight:600;font-size:12.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;flex:none}
+.finish:hover{border-color:#10B981;color:#059669;background:rgba(16,185,129,.07)}
+.finish.ready{border-style:solid;border-color:#10B981;color:#fff;background:#10B981}
+.finish.ready:hover{filter:brightness(.93)}
+.finish svg{width:15px;height:15px}
+.tab.archtab{border-left:1px solid rgba(255,255,255,.12);border-radius:0 7px 7px 0;margin-left:2px}
+.tab.archtab svg{width:15px;height:15px}
+.archive{flex:0 1 880px;max-height:100%;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-bottom:20px}
+.arch-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);padding:0 0 6px;z-index:1}
+.arch-top input{flex:1;min-width:180px;padding:9px 12px;border-radius:9px;border:1px solid var(--line2);background:var(--panel);color:var(--text);font:inherit;outline:none}
+.arch-top input:focus{border-color:var(--accent)}
+.arch-top .seg button{font-size:12.5px;padding:6px 10px}
+.arow{background:var(--panel);border-radius:10px;box-shadow:var(--shadow);border-left:5px solid var(--c);overflow:hidden}
+.ahead{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;cursor:pointer}
+.ahead:hover{background:var(--hover)}
+.ahead .chev{color:var(--faint);width:14px;transition:transform .15s;flex:none}
+.arow.open .ahead .chev{transform:rotate(90deg)}
+.ahead .at{flex:1;min-width:0}
+.ahead .at b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ahead .at span{font-size:12px;color:var(--muted)}
+.abadge{font-size:12px;font-weight:700;padding:3px 9px;border-radius:10px;white-space:nowrap;flex:none}
+.abadge.ok{background:rgba(16,185,129,.15);color:#059669}
+.abadge.ko{background:rgba(245,158,11,.18);color:var(--today-fg)}
+:root[data-theme="dark"] .abadge.ok{color:#34D399}
+.ahead .ibtn{opacity:.7}.ahead .ibtn:hover{opacity:1}
+.reopen{border:1px solid var(--line2);background:var(--panel);color:var(--text);border-radius:7px;padding:5px 10px;font-weight:600;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.reopen:hover{border-color:var(--accent);color:var(--accent)}
+.abody{display:none;padding:2px 12px 12px 36px;flex-direction:column;gap:5px}
+.arow.open .abody{display:flex}
+.abody .task{cursor:default}
+.abody .task .text{cursor:default}
+.abody .task.done{opacity:.75}
+.abody .task.miss{border-left-color:var(--imp)}
+.aempty{text-align:center;color:var(--muted);padding:50px 20px;line-height:1.6}
+body.sb .ahead .reopen{padding:5px 7px}
+body.sb .abody{padding-left:12px}
+@media print{ .arch-top,.reopen,.ahead .chev{display:none!important} .abody{display:flex!important} .arow{box-shadow:none;border:1px solid #999;border-left:5px solid var(--c);break-inside:avoid;margin-bottom:10px} .archive{display:block;max-height:none;overflow:visible} }
+.tab{white-space:nowrap}
+body.sb .archtab > span:not(.bubbles){display:none}
+body.sb .bub.zero{display:none}
+body.sb .tab{font-size:12.5px;padding:6px 3px;gap:4px}
+body.sb #tabs{gap:2px;padding:3px}
+body.sb .archtab{flex:0 0 auto;padding:6px 8px}
+body.sb .ahead{flex-wrap:wrap;row-gap:6px}
+body.sb .ahead .at{flex:1 1 calc(100% - 30px)}
+body.sb .ahead .abadge{margin-left:24px}
+#toast{max-width:calc(100vw - 30px)}
 /* impression */
 #printHead{display:none}
 /* ---------- mode sidebar (fenêtre étroite) ---------- */
@@ -313,7 +361,7 @@ body.sb .empty{margin:30px 10px}
   .task{background:#fff!important;break-inside:avoid;cursor:default}
   .note{display:block;-webkit-line-clamp:unset}
   .chip{background:#fff!important;color:#333!important;border:1px solid #999}
-  body.print-one .col:not(.printing){display:none!important}
+  body.print-one .col:not(.printing),body.print-one .arow:not(.printing){display:none!important}
 }
 </style>
 </head>
@@ -365,11 +413,14 @@ const TABS = [
 ];
 const COLORS = ['#3B82F6','#F59E0B','#10B981','#8B5CF6','#EC4899','#14B8A6','#EF4444','#64748B'];
 const PRIO = ['Normale', 'Importante', 'Urgente'];
-const APP_VERSION = '01.10';
+const APP_VERSION = '01.20';
 const AUTHOR = 'Leroy Aurélien';
 const REMINDERS = [[null, 'Aucun rappel'], [0, "À l'heure prévue"], [15, '15 min avant'], [60, '1 h avant'], [1440, 'La veille'], [2880, '2 jours avant'], [10080, '1 semaine avant'], ['custom', 'Date et heure précises…']];
 const DEFAULT_HOUR = '08:00'; // heure utilisée pour les rappels d'une date sans heure
+const ARCH = { id: 'archive', label: 'Terminé' };
 const ICON = {
+  done:  '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7.5"/><path d="M6.6 10.2l2.3 2.3 4.6-4.8"/></svg>',
+  box:   '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="4" rx="1"/><path d="M4 7.5v8.5a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7.5M8 11h4"/></svg>',
   print: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 7.5V2.8h9v4.7"/><rect x="2.5" y="7.5" width="15" height="7" rx="1.5"/><path d="M5.5 12h9v5.2h-9z"/></svg>',
   note:  '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h9l3 3v11H4z"/><path d="M7 8h6M7 11h6M7 14h3.5"/></svg>',
   zoom:  '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.6 12.6 17 17M8.5 6.3v4.4M6.3 8.5h4.4"/></svg>',
@@ -413,8 +464,9 @@ const defaultState = () => ({ v: 1, activeTab: 'production', tabs: { production:
 function normalize(s) {
   if (!s || typeof s !== 'object' || !s.tabs) s = defaultState();
   TABS.forEach(t => { if (!Array.isArray(s.tabs[t.id])) s.tabs[t.id] = []; });
-  if (!TABS.some(t => t.id === s.activeTab)) s.activeTab = 'production';
-  Object.values(s.tabs).forEach(arr => arr.forEach(l => {
+  if (!TABS.some(t => t.id === s.activeTab) && s.activeTab !== 'archive') s.activeTab = 'production';
+  if (!Array.isArray(s.archive)) s.archive = [];
+  [...Object.values(s.tabs), s.archive].forEach(arr => arr.forEach(l => {
     l.id ||= uid(); l.title ??= 'Sans titre'; l.color ||= COLORS[0]; l.showDone = !!l.showDone;
     l.tasks = Array.isArray(l.tasks) ? l.tasks : [];
     l.tasks.forEach(t => {
@@ -432,7 +484,9 @@ function normalize(s) {
   s.ui = Object.assign({ zoom: 100, side: 'right', sideIdx: {} }, s.ui || {});
   return s;
 }
-const curLists = () => state.tabs[state.activeTab];
+const isArch = () => state.activeTab === 'archive';
+const curLists = () => state.tabs[state.activeTab] || [];
+const tabLabel = id => (TABS.find(t => t.id === id) || ARCH).label;
 function findList(id) {
   for (const k in state.tabs) { const l = state.tabs[k].find(x => x.id === id); if (l) return { list: l, tab: k }; }
   return {};
@@ -494,6 +548,7 @@ function hideToast() { toastEl.classList.remove('show'); }
 
 /* ============ Actions ============ */
 function newList() {
+  if (isArch()) state.activeTab = state.ui.lastTab || 'production';
   const lists = curLists();
   const used = new Set(lists.map(l => l.color));
   const l = mkList('Nouvelle liste', lists.length);
@@ -547,13 +602,37 @@ function moveTask(fromId, taskId, toId, idx) {
   const [t] = from.tasks.splice(i, 1);
   insertOpen(to, t, idx); commit();
 }
+function archiveList(listId) {
+  const { list, tab } = findList(listId); if (!list) return;
+  snapshot();
+  state.tabs[tab].splice(state.tabs[tab].indexOf(list), 1);
+  list.archivedAt = Date.now(); list.fromTab = tab;
+  state.archive.unshift(list);
+  commit();
+  const open = list.tasks.filter(t => !t.done).length;
+  toast(`« ${list.title} » terminée${open ? ` (${open} tâche${open > 1 ? 's' : ''} non cochée${open > 1 ? 's' : ''} conservée${open > 1 ? 's' : ''})` : ''} → onglet Terminé`, true);
+}
+function reopenList(list) {
+  snapshot();
+  state.archive.splice(state.archive.indexOf(list), 1);
+  const to = TABS.some(t => t.id === list.fromTab) ? list.fromTab : 'production';
+  delete list.archivedAt; delete list.fromTab;
+  state.tabs[to].push(list); state.ui.sideIdx[to] = state.tabs[to].length - 1;
+  commit();
+  toast(`« ${list.title} » rouverte dans ${tabLabel(to)}`, true);
+}
+function deleteArchived(list) {
+  snapshot(); state.archive.splice(state.archive.indexOf(list), 1); commit();
+  toast(`« ${list.title} » supprimée de l'historique`, true);
+}
 function moveListToTab(listId, tabId) {
+  if (tabId === 'archive') { archiveList(listId); return; }
   const { list, tab } = findList(listId); if (!list || tab === tabId) return;
   snapshot();
   state.tabs[tab].splice(state.tabs[tab].indexOf(list), 1);
   state.tabs[tabId].push(list);
   commit();
-  toast(`« ${list.title} » déplacée vers ${TABS.find(t => t.id === tabId).label}`, true);
+  toast(`« ${list.title} » déplacée vers ${tabLabel(tabId)}`, true);
 }
 
 /* ============ Rendu ============ */
@@ -568,7 +647,7 @@ function renderTabs() {
     b.innerHTML = `<span></span><span class="bubbles"><span class="bub r${c[2] ? '' : ' zero'}">${c[2]}</span><span class="bub o${c[1] ? '' : ' zero'}">${c[1]}</span><span class="bub g">${c[0]}</span></span>`;
     b.firstChild.textContent = t.label;
     b.title = `${t.label} (Ctrl+${i + 1})\n● ${c[2]} urgente(s)\n● ${c[1]} importante(s)\n● ${c[0]} normale(s)`;
-    b.onclick = () => { if (state.activeTab !== t.id) { state.activeTab = t.id; commit(); } };
+    b.onclick = () => { if (state.activeTab !== t.id) { state.activeTab = t.id; state.ui.lastTab = t.id; commit(); } };
     // déposer une liste sur un onglet = la déplacer dans cet onglet
     b.addEventListener('dragover', e => {
       if (drag && drag.type === 'list' && t.id !== state.activeTab) { e.preventDefault(); b.classList.add('drop'); }
@@ -581,11 +660,26 @@ function renderTabs() {
     });
     tabsEl.append(b);
   });
+  // onglet Terminé (historique)
+  const a = el('button', 'tab archtab' + (isArch() ? ' active' : ''));
+  a.innerHTML = ICON.box + `<span></span><span class="bubbles"><span class="bub g">${state.archive.length}</span></span>`;
+  a.querySelector('span').textContent = ARCH.label;
+  a.title = `Terminé : historique des colonnes terminées (${state.archive.length}) — Ctrl+4\nDéposez une colonne ici pour la terminer`;
+  a.onclick = () => { if (!isArch()) { state.ui.lastTab = state.activeTab; state.activeTab = 'archive'; commit(); } };
+  a.addEventListener('dragover', e => { if (drag && drag.type === 'list') { e.preventDefault(); a.classList.add('drop'); } });
+  a.addEventListener('dragleave', () => a.classList.remove('drop'));
+  a.addEventListener('drop', e => {
+    if (!drag || drag.type !== 'list') return;
+    e.preventDefault(); a.classList.remove('drop');
+    const id = drag.listId; drag = null; archiveList(id);
+  });
+  tabsEl.append(a);
 }
 
 function renderBoard() {
   const scroll = board.scrollLeft;
   board.innerHTML = '';
+  if (isArch()) { renderArchive(); return; }
   const lists = curLists();
   if (!lists.length) {
     const tab = TABS.find(t => t.id === state.activeTab).label;
@@ -740,7 +834,11 @@ function renderList(l) {
     commit();
   });
 
-  col.append(head, stats, add, body);
+  const fin = el('button', 'finish' + (total && done === total ? ' ready' : ''), ICON.done + '<span></span>');
+  fin.querySelector('span').textContent = total && done === total ? 'Tout est coché — terminer la colonne' : 'Terminer la colonne';
+  fin.title = 'Range la colonne dans l\'onglet « Terminé » avec toutes ses cases (cochées ou non). Annulable, et réouvrable à tout moment.';
+  fin.onclick = () => archiveList(l.id);
+  col.append(head, stats, add, body, fin);
   return col;
 }
 
@@ -923,9 +1021,10 @@ document.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && ['+', '=', '-', '0'].includes(e.key)) {
     e.preventDefault(); setZoom(e.key === '0' ? 100 : state.ui.zoom + (e.key === '-' ? -10 : 10)); return;
   }
-  if ((e.ctrlKey || e.metaKey) && ['1', '2', '3'].includes(e.key)) {
+  if ((e.ctrlKey || e.metaKey) && ['1', '2', '3', '4'].includes(e.key)) {
     e.preventDefault(); if (document.activeElement) document.activeElement.blur();
-    state.activeTab = TABS[+e.key - 1].id; commit(); return;
+    if (e.key === '4') { if (!isArch()) state.ui.lastTab = state.activeTab; state.activeTab = 'archive'; } else { state.activeTab = TABS[+e.key - 1].id; state.ui.lastTab = state.activeTab; }
+    commit(); return;
   }
   if (isEditing()) return;
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && undoSnap) { e.preventDefault(); undo(); }
@@ -955,6 +1054,8 @@ const GUIDE = [
   ['Changer une liste d\'onglet','Déposer son en-tête sur un onglet', ['Glisser → onglet'], 'Listes'],
   ['Trier par priorité',        'Icône ⇅ : urgent en haut',        ['⇅ Icône'], 'Listes'],
   ['Couleur de la liste',       'Clic sur la pastille de couleur', ['Clic ●'], 'Listes'],
+  ['Terminer une colonne',      'Bouton en bas de la colonne (ou la déposer sur l\'onglet Terminé) : elle est rangée avec ses cases cochées ou non', ['Clic ✓'], 'Listes'],
+  ['Historique',                'Onglet « Terminé » : rechercher, rouvrir, imprimer ou supprimer une colonne terminée', ['Ctrl','4'], 'Listes'],
   ['Imprimer',                  'Icône imprimante d\'une liste, ou tout l\'onglet', ['Ctrl','P'], 'Listes'],
   ['Supprimer',                 'Corbeille (liste) ou ✕ (tâche)',  ['Annuler','Ctrl','Z'], 'Général'],
   ['Changer d\'onglet',         'Production / Social / À faire',   ['Ctrl','1·2·3'], 'Général'],
@@ -968,7 +1069,7 @@ const GUIDE = [
 ];
 // lignes affichées en permanence dans le fond d'écran (les plus utiles)
 const BG_KEYS = ['Ajouter une tâche','Tâche importante','Tâche urgente','Changer la priorité','Modifier un texte','Réorganiser',
-  'Date et rappel','Note','Échéances et rappels','Supprimer','Zoom','Mode sidebar','Changer d\'onglet','Ouvrir ce guide'];
+  'Date et rappel','Note','Échéances et rappels','Terminer une colonne','Supprimer','Zoom','Mode sidebar','Changer d\'onglet','Ouvrir ce guide'];
 function keysHTML(ks) { return ks.map(k => /^(Clic|Glisser|Annuler|⇅|☑|☀|←|→)/.test(k) ? `<span>${k}</span>` : `<kbd>${k}</kbd>`).join(' '); }
 function renderGuides() {
   const bg = $('#bgGuide');
@@ -1214,6 +1315,72 @@ $('#btnOptions').onclick = openOptions;
 $('#options').addEventListener('mousedown', e => { if (e.target.id === 'options') closeModal('options'); });
 $('#footer').textContent = `${AUTHOR} - 2026 - Tous droits réservés - Version ${APP_VERSION}`;
 
+/* ============ Onglet Terminé (historique) ============ */
+let archQuery = '', archFilter = 'all';
+const archOpen = new Set();
+function renderArchive() {
+  const wrap = el('div', 'archive');
+  const top = el('div', 'arch-top');
+  const q = el('input'); q.placeholder = 'Rechercher dans l\'historique (titre, tâche, note)…'; q.value = archQuery;
+  q.oninput = () => { archQuery = q.value; fillRows(); };
+  const seg = el('div', 'seg');
+  [['all', 'Tout'], ...TABS.map(t => [t.id, t.label])].forEach(([id, lab]) => {
+    const b = el('button', archFilter === id ? 'on' : ''); b.textContent = lab;
+    b.onclick = () => { archFilter = id; seg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); fillRows(); };
+    seg.append(b);
+  });
+  top.append(q, seg); wrap.append(top);
+  const rows = el('div'); rows.style.cssText = 'display:flex;flex-direction:column;gap:8px';
+  wrap.append(rows); board.append(wrap);
+
+  function fillRows() {
+    rows.innerHTML = '';
+    if (!state.archive.length) {
+      rows.append(el('div', 'aempty', '<b>Aucune colonne terminée pour l\'instant.</b><br>Quand une commande ou un sujet est fini, cliquez sur « Terminer la colonne » en bas de la liste : elle sera rangée ici avec toutes ses cases, cochées ou non.'));
+      return;
+    }
+    const needle = archQuery.trim().toLowerCase();
+    const list = state.archive.filter(l => (archFilter === 'all' || l.fromTab === archFilter) &&
+      (!needle || [l.title, ...l.tasks.map(t => t.text + ' ' + (t.note || ''))].join(' ').toLowerCase().includes(needle)));
+    if (!list.length) { rows.append(el('div', 'aempty', 'Aucun résultat.')); return; }
+    list.forEach(l => rows.append(renderArchRow(l, !!needle)));
+  }
+  fillRows();
+}
+function renderArchRow(l, forceOpen) {
+  const total = l.tasks.length, open = l.tasks.filter(t => !t.done).length;
+  const row = el('div', 'arow' + (archOpen.has(l.id) || forceOpen ? ' open' : '')); row.style.setProperty('--c', l.color);
+  const head = el('div', 'ahead');
+  head.innerHTML = `<span class="chev">▸</span><div class="at"><b></b><span></span></div>`;
+  head.querySelector('b').textContent = l.title;
+  const when = new Date(l.archivedAt || Date.now());
+  head.querySelector('.at span').textContent = `${tabLabel(l.fromTab)} · terminée le ${when.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })} à ${pad(when.getHours())}:${pad(when.getMinutes())}`;
+  const badge = el('span', 'abadge ' + (open ? 'ko' : 'ok'));
+  badge.textContent = !total ? 'vide' : open ? `${total - open}/${total} · ${open} non cochée${open > 1 ? 's' : ''}` : `${total}/${total} ✓`;
+  const re = el('button', 'reopen', 'Rouvrir'); re.title = `Remettre la colonne dans « ${tabLabel(l.fromTab)} »`;
+  re.onclick = e => { e.stopPropagation(); reopenList(l); };
+  const pr = el('button', 'ibtn', ICON.print); pr.title = 'Imprimer cette colonne';
+  pr.onclick = e => { e.stopPropagation(); row.classList.add('open'); document.body.classList.add('print-one'); row.classList.add('printing'); fillPrintHead(l.title); window.print(); };
+  const del = el('button', 'ibtn danger', ICON.trash); del.title = 'Supprimer définitivement (annulable quelques secondes)';
+  del.onclick = e => { e.stopPropagation(); deleteArchived(l); };
+  head.append(badge, re, pr, del);
+  head.onclick = () => { row.classList.toggle('open'); row.classList.contains('open') ? archOpen.add(l.id) : archOpen.delete(l.id); };
+  const body = el('div', 'abody');
+  if (!total) body.append(el('div', 'hint', 'Aucune tâche.'));
+  l.tasks.forEach(t => {   // ordre d'origine : on voit exactement ce qui a été coché ou non
+    const tr = el('div', 'task p' + t.prio + (t.done ? ' done' : ' miss'));
+    const cb = el('input'); cb.type = 'checkbox'; cb.checked = t.done; cb.disabled = true;
+    const m = el('div', 'tmain'); const tx = el('div', 'text'); tx.textContent = t.text; m.append(tx);
+    if (t.note) { const n = el('div', 'note'); n.textContent = t.note; m.append(n); }
+    if (t.due) { const c = el('span', 'chip'); c.innerHTML = ICON.cal + '<span></span>'; c.querySelector('span').textContent = fmtDue(t); m.append(c); }
+    tr.append(cb, m); body.append(tr);
+  });
+  row.append(head, body);
+  return row;
+}
+// en impression d'une seule colonne de l'historique
+addEventListener('afterprint', () => document.querySelectorAll('.arow.printing').forEach(r => r.classList.remove('printing')));
+
 /* ============ Zoom ============ */
 function setZoom(z) {
   z = Math.max(70, Math.min(200, Math.round(z / 10) * 10));
@@ -1248,6 +1415,7 @@ function sideIndex() {
   i = Math.max(0, Math.min(n - 1, i)); state.ui.sideIdx[state.activeTab] = i; return i;
 }
 function stepList(d) {
+  if (isArch()) return;
   const n = curLists().length; if (n < 2) return;
   state.ui.sideIdx[state.activeTab] = (sideIndex() + d + n) % n; save(); renderBoard();
 }
@@ -1316,7 +1484,7 @@ function printList(l, col) {
   window.print();
 }
 function fillPrintHead(listTitle) {
-  const tab = TABS.find(t => t.id === state.activeTab).label;
+  const tab = tabLabel(state.activeTab);
   $('#printHead').innerHTML = '<span></span><small></small>';
   $('#printHead span').textContent = `Suidepro — ${tab}${listTitle ? ' — ' + listTitle : ''}`;
   $('#printHead small').textContent = 'imprimé le ' + new Date().toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' });
@@ -1338,7 +1506,7 @@ const wordsEl = $('#words');
 const isEditableTarget = n => !!(n && n.closest && (n.closest('input,textarea') || n.isContentEditable || n.closest('[contenteditable="true"],[contenteditable="plaintext-only"]')));
 function clearWordTarget() { document.querySelectorAll('.wordtarget').forEach(x => x.classList.remove('wordtarget')); }
 function renderWords() {
-  const tab = state.activeTab, on = state.settings.words[tab];
+  const tab = state.activeTab, on = !isArch() && state.settings.words[tab];
   wordsEl.classList.toggle('on', !!on); wordsEl.innerHTML = '';
   if (!on) return;
   const list = state.words[tab];
